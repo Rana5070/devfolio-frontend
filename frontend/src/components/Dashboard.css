@@ -1,0 +1,235 @@
+/* ── Box ── */
+.dashboard-box{max-width:900px;width:100%;max-height:90vh;display:flex;flex-direction:column;padding:0;overflow:hidden}
+.dash-header{display:flex;align-items:center;justify-content:space-between;padding:1.1rem 1.5rem;border-bottom:1px solid var(--border);flex-shrink:0}
+.dash-title{display:flex;align-items:center;gap:10px;font-family:var(--font-display);font-size:1rem;font-weight:700;color:var(--green)}
+.dash-role{font-size:.65rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;padding:.15rem .55rem;border-radius:4px}
+.dash-role.admin{background:rgba(181,242,61,.12);color:var(--green)}
+.dash-role.client{background:rgba(97,218,251,.12);color:var(--blue)}
+.dash-content{flex:1;display:flex;flex-direction:column;overflow:hidden}
+
+/* ── Tabs ── */
+.dash-tabs{display:flex;gap:.1rem;padding:0 1.5rem;border-bottom:1px solid var(--border);flex-shrink:0;flex-wrap:wrap}
+.dash-tabs button{display:flex;align-items:center;gap:7px;background:none;border:none;border-bottom:2px solid transparent;color:var(--gray);font-size:.82rem;font-weight:600;padding:.7rem .85rem .8rem;cursor:pointer;transition:all .2s;font-family:var(--font-body);white-space:nowrap}
+.dash-tabs button:hover{color:var(--white)}
+.dash-tabs button.active{color:var(--green);border-color:var(--green)}
+.tab-badge{background:var(--green);color:#000;font-size:.62rem;font-weight:800;border-radius:50%;width:16px;height:16px;display:flex;align-items:center;justify-content:center}
+
+/* ── Loader / empty ── */
+.dash-loader{display:flex;justify-content:center;align-items:center;gap:.65rem;padding:3rem;color:var(--green);font-size:1.3rem}
+.dash-loader span{font-size:.85rem;color:var(--gray)}
+.dash-empty{display:flex;flex-direction:column;align-items:center;gap:.75rem;padding:3rem;color:var(--gray2);font-size:2rem}
+.dash-empty p{font-size:.875rem;color:var(--gray)}
+.spin-anim{animation:spin .7s linear infinite}
+
+/* ─────────────────────────────────────────
+   ERROR BANNER — inline styled error block
+───────────────────────────────────────── */
+.err-banner{
+  display:flex;align-items:center;gap:.75rem;
+  margin:.75rem 1.5rem;
+  padding:.8rem 1.1rem;
+  border-radius:var(--r-md);
+  font-size:.84rem;line-height:1.5;
+}
+.err-banner.err-network{background:rgba(255,152,0,.10);border:1px solid rgba(255,152,0,.3);color:#ffb74d}
+.err-banner.err-auth   {background:rgba(97,218,251,.09);border:1px solid rgba(97,218,251,.25);color:#61dafb}
+.err-banner.err-client {background:rgba(255,193,7,.09); border:1px solid rgba(255,193,7,.25); color:#ffd54f}
+.err-banner.err-server {background:rgba(255,77,77,.09); border:1px solid rgba(255,77,77,.25);  color:#ff8080}
+.err-banner.err-unknown{background:rgba(150,150,150,.08);border:1px solid rgba(150,150,150,.2);color:var(--gray)}
+.err-icon{font-size:1rem;flex-shrink:0}
+.err-text{flex:1}
+.err-dismiss{background:none;border:none;color:inherit;cursor:pointer;font-size:.8rem;opacity:.7;transition:opacity .2s;padding:2px 4px;flex-shrink:0}
+.err-dismiss:hover{opacity:1}
+
+/* ─────────────────────────────────────────
+   MESSAGE THREAD
+───────────────────────────────────────── */
+.msg-thread{display:flex;flex-direction:column;flex:1;overflow:hidden;min-height:0}
+.msg-header{display:flex;align-items:center;gap:12px;padding:1rem 1.5rem;border-bottom:1px solid var(--border);flex-shrink:0}
+.msg-av{width:38px;height:38px;border-radius:50%;background:var(--green);color:#000;display:flex;align-items:center;justify-content:center;font-family:var(--font-display);font-size:.78rem;font-weight:800;flex-shrink:0}
+.msg-header strong{display:block;font-size:.88rem;font-family:var(--font-display)}
+.msg-online{font-size:.7rem;color:var(--green);display:flex;align-items:center;gap:4px}
+.msg-online svg{font-size:.45rem}
+
+/* scroll area */
+.msg-list{flex:1;overflow-y:auto;padding:1.25rem 1.5rem;display:flex;flex-direction:column;gap:.55rem}
+
+/* ─────────────────────────────────────────
+   BUBBLE FIX
+   mine  → right side, green bg, no avatar
+   theirs→ left side, dark bg, shows avatar
+───────────────────────────────────────── */
+.bubble-wrap{display:flex;align-items:flex-end;gap:8px}
+
+/* CLIENT messages (mine) — RIGHT */
+.bubble-wrap.mine{flex-direction:row-reverse}
+
+/* ADMIN / other messages (theirs) — LEFT */
+.bubble-wrap.theirs{flex-direction:row}
+
+/* small avatar for the other person */
+.bubble-av{
+  width:28px;height:28px;border-radius:50%;
+  background:var(--bg4);border:1px solid var(--border);
+  display:flex;align-items:center;justify-content:center;
+  font-family:var(--font-display);font-size:.62rem;font-weight:800;
+  color:var(--green);flex-shrink:0;
+}
+
+.bubble-col{display:flex;flex-direction:column;gap:3px;max-width:72%}
+.mine   .bubble-col{align-items:flex-end}
+.theirs .bubble-col{align-items:flex-start}
+
+.bubble{
+  padding:.65rem 1rem;border-radius:18px;
+  font-size:.875rem;line-height:1.55;word-break:break-word;
+}
+/* client → green right */
+.mine   .bubble{
+  background:var(--green);color:#000;
+  border-bottom-right-radius:4px;
+}
+/* admin → dark left */
+.theirs .bubble{
+  background:var(--bg4);color:var(--white);
+  border:1px solid var(--border);
+  border-bottom-left-radius:4px;
+}
+
+.bubble-time{font-size:.67rem;color:var(--gray2);padding:0 4px}
+
+/* typing indicator */
+.typing{display:flex;gap:5px;align-items:center;padding:.75rem 1rem;min-width:56px}
+.typing span{width:6px;height:6px;border-radius:50%;background:var(--gray);animation:float .8s ease-in-out infinite}
+.typing span:nth-child(2){animation-delay:.15s}
+.typing span:nth-child(3){animation-delay:.3s}
+
+/* input row */
+.msg-input-row{display:flex;gap:.75rem;padding:1rem 1.5rem;border-top:1px solid var(--border);flex-shrink:0}
+.dash-input{flex:1;background:var(--bg4);border:1px solid var(--border);border-radius:var(--r-full);padding:.65rem 1.2rem;color:var(--white);font-family:var(--font-body);font-size:.88rem;outline:none;transition:border-color .2s}
+.dash-input:focus{border-color:var(--green)}
+.dash-input::placeholder{color:var(--gray2)}
+.dash-input:disabled{opacity:.5;cursor:not-allowed}
+.msg-send{width:42px;height:42px;border-radius:50%;background:var(--green);color:#000;border:none;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:transform .2s,opacity .2s;flex-shrink:0}
+.msg-send:hover:not(:disabled){transform:scale(1.08)}
+.msg-send:disabled{opacity:.4;cursor:not-allowed}
+
+/* ─────────────────────────────────────────
+   ADMIN INBOX
+───────────────────────────────────────── */
+.admin-inbox{display:grid;grid-template-columns:230px 1fr;flex:1;overflow:hidden;min-height:0}
+.inbox-sidebar{border-right:1px solid var(--border);overflow-y:auto}
+.inbox-item{display:flex;align-items:center;gap:10px;width:100%;background:none;border:none;border-bottom:1px solid var(--border);padding:.85rem 1rem;cursor:pointer;transition:background .15s;text-align:left}
+.inbox-item:hover,.inbox-item.active{background:var(--bg4)}
+.inbox-av{width:34px;height:34px;border-radius:50%;background:var(--green);color:#000;display:flex;align-items:center;justify-content:center;font-family:var(--font-display);font-size:.72rem;font-weight:800;flex-shrink:0}
+.inbox-meta{flex:1;min-width:0}
+.inbox-name{font-size:.84rem;font-weight:600;color:var(--white);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.inbox-preview{font-size:.74rem;color:var(--gray);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.inbox-unread{background:var(--green);color:#000;font-size:.62rem;font-weight:800;border-radius:50%;width:18px;height:18px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.inbox-thread{display:flex;flex-direction:column;overflow:hidden;min-height:0}
+
+/* ─────────────────────────────────────────
+   CONTACT FORMS
+───────────────────────────────────────── */
+.admin-contacts{padding:1.25rem 1.5rem;overflow-y:auto;display:flex;flex-direction:column;gap:1rem;flex:1}
+.contact-row{background:var(--bg4);border:1px solid var(--border);border-radius:var(--r-md);padding:1.1rem 1.25rem;transition:border-color .2s}
+.contact-row:hover{border-color:rgba(181,242,61,.2)}
+.contact-row-top{display:flex;align-items:center;gap:10px;margin-bottom:.75rem;flex-wrap:wrap}
+.cr-info{flex:1}.cr-info strong{display:block;font-size:.88rem}
+.cr-email{display:block;font-size:.78rem;color:var(--green);text-decoration:none}
+.cr-phone{display:block;font-size:.76rem;color:var(--gray)}
+.cr-right{text-align:right}
+.cr-date{display:block;font-size:.7rem;color:var(--gray2);margin-top:3px}
+.cr-subject{font-size:.8rem;font-weight:600;color:var(--green);margin-bottom:.5rem}
+.cr-msg{font-size:.85rem;color:var(--gray);line-height:1.65;margin-bottom:.85rem;background:var(--bg);border-radius:6px;padding:.65rem .85rem;border-left:2px solid var(--green)}
+.cr-actions{display:flex;align-items:center;gap:.75rem}
+
+/* status badges */
+.status-badge{display:inline-block;padding:.16rem .6rem;border-radius:var(--r-full);font-size:.68rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em}
+.status-new     {background:rgba(181,242,61,.1);color:var(--green)}
+.status-read    {background:rgba(97,218,251,.1);color:var(--blue)}
+.status-replied {background:rgba(76,175,80,.1); color:#81c784}
+.status-archived{background:rgba(80,80,80,.1);  color:var(--gray2)}
+.status-pending {background:rgba(255,152,0,.1); color:#ffb74d}
+.status-approved{background:rgba(76,175,80,.1); color:#81c784}
+.status-rejected{background:rgba(244,67,54,.1); color:#ef9a9a}
+.status-select{background:var(--bg);border:1px solid var(--border);border-radius:var(--r-sm);color:var(--white);font-size:.8rem;padding:.32rem .6rem;cursor:pointer;outline:none;transition:border-color .2s}
+.status-select:focus{border-color:var(--green)}
+
+/* ─────────────────────────────────────────
+   RATINGS
+───────────────────────────────────────── */
+.admin-ratings{padding:1.25rem 1.5rem;overflow-y:auto;flex:1;display:flex;flex-direction:column;gap:1.5rem}
+.rating-summary{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem}
+.rs-card{background:var(--bg4);border:1px solid var(--border);border-radius:var(--r-md);padding:1.1rem;text-align:center;display:flex;flex-direction:column;align-items:center;gap:5px}
+.rs-num{font-family:var(--font-display);font-size:1.6rem;font-weight:800;color:var(--green)}
+.rs-label{font-size:.72rem;color:var(--gray)}
+.rs-happy  {font-size:1.3rem;color:#4caf50}
+.rs-unhappy{font-size:1.3rem;color:#f44336}
+.rs-neutral{font-size:1.3rem;color:#ff9800}
+.rating-list{display:flex;flex-direction:column;gap:.85rem}
+.rating-row{background:var(--bg4);border:1px solid var(--border);border-radius:var(--r-md);padding:1rem 1.25rem;display:flex;flex-direction:column;gap:.6rem}
+.rating-row-user{display:flex;align-items:center;gap:10px}
+.rating-row-user strong{font-size:.88rem;display:block}
+.rating-row-user span  {font-size:.74rem;color:var(--gray)}
+.rate-comment{font-size:.84rem;color:var(--gray);font-style:italic}
+.star-row{display:flex;gap:3px}
+.star-btn{background:none;border:none;font-size:1.2rem;color:var(--gray2);cursor:pointer;transition:color .15s,transform .15s;padding:2px}
+.star-btn.filled{color:#f5c518}
+.star-btn:not(:disabled):hover{transform:scale(1.15)}
+.star-btn:disabled{cursor:default}
+
+/* ─────────────────────────────────────────
+   TESTIMONIALS
+───────────────────────────────────────── */
+.admin-testimonials{padding:1.25rem 1.5rem;overflow-y:auto;flex:1;display:flex;flex-direction:column;gap:1rem}
+.testimonial-row{background:var(--bg4);border:1px solid var(--border);border-radius:var(--r-md);padding:1.1rem 1.25rem}
+.t-row-header{display:flex;align-items:center;gap:10px;margin-bottom:.75rem;flex-wrap:wrap}
+.t-meta{flex:1}.t-meta strong{display:block;font-size:.88rem}.t-meta span{font-size:.76rem;color:var(--gray)}
+.t-content{font-size:.875rem;color:var(--gray);line-height:1.7;font-style:italic;margin-bottom:.85rem}
+.t-actions{display:flex;gap:.65rem}
+.t-btn{padding:.35rem .85rem;font-size:.78rem}
+
+/* ─────────────────────────────────────────
+   CLIENT RATE TAB
+───────────────────────────────────────── */
+.rate-wrap{padding:1.5rem;overflow-y:auto;flex:1}
+.rate-stats{display:flex;gap:1rem;margin-bottom:1.75rem}
+.rate-stat{flex:1;background:var(--bg4);border:1px solid var(--border);border-radius:var(--r-md);padding:1rem;text-align:center;display:flex;flex-direction:column;align-items:center;gap:4px}
+.rs-lbl{font-size:.72rem;color:var(--gray)}
+.rate-form{display:flex;flex-direction:column;gap:1rem;max-width:420px}
+.rate-form h3{font-family:var(--font-display);font-size:1.05rem}
+.rate-form p{color:var(--gray);font-size:.875rem}
+.rate-mood{display:flex;align-items:center;gap:8px;font-size:.85rem}
+.rate-mood.happy  {color:#4caf50}
+.rate-mood.neutral{color:#ff9800}
+.rate-mood.unhappy{color:#f44336}
+.rate-done{text-align:center;padding:2rem;display:flex;flex-direction:column;align-items:center;gap:.75rem}
+.rate-done-icon{font-size:2.5rem;color:var(--green)}
+.rate-done h3{font-family:var(--font-display);font-size:1.1rem}
+
+/* ─────────────────────────────────────────
+   CALENDAR
+───────────────────────────────────────── */
+.cal-tab{padding:1.5rem;max-width:480px}
+.cal-header{display:flex;align-items:center;gap:1rem;margin-bottom:1.5rem}
+.cal-icon{width:48px;height:48px;border-radius:12px;background:rgba(181,242,61,.08);border:1px solid rgba(181,242,61,.2);display:flex;align-items:center;justify-content:center;color:var(--green);font-size:1.3rem;flex-shrink:0}
+.cal-header h3{font-family:var(--font-display);font-size:1.1rem;font-weight:700;margin-bottom:3px}
+.cal-header p{color:var(--gray);font-size:.85rem}
+.cal-steps{display:flex;flex-direction:column;gap:.75rem;margin-bottom:1.5rem;list-style:none;padding:0}
+.cal-step{display:flex;align-items:center;gap:12px}
+.cal-n{width:24px;height:24px;border-radius:50%;background:var(--green);color:#000;font-family:var(--font-display);font-size:.74rem;font-weight:800;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.cal-step span:last-child{font-size:.875rem;color:var(--gray)}
+.cal-btn{width:100%;justify-content:center;gap:10px;margin-bottom:.75rem}
+.cal-note{font-size:.76rem;color:var(--gray2);text-align:center}
+
+/* ─────────────────────────────────────────
+   RESPONSIVE
+───────────────────────────────────────── */
+@media(max-width:640px){
+  .admin-inbox{grid-template-columns:1fr}
+  .inbox-thread{display:none}
+  .rating-summary{grid-template-columns:1fr 1fr}
+  .rate-stats{flex-wrap:wrap}
+  .dashboard-box{max-height:95vh}
+}

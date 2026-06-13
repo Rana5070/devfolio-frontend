@@ -1,0 +1,4 @@
+.tech-strip { background: var(--green); padding: .9rem 0; overflow: hidden; }
+.strip-track { display: flex; width: max-content; animation: marquee 26s linear infinite; will-change: transform; }
+.strip-item { display: flex; align-items: center; gap: 10px; padding: 0 2rem; font-family: var(--font-display); font-size: .82rem; font-weight: 700; color: #000; white-space: nowrap; user-select: none; }
+.strip-sep  { color: rgba(0,0,0,.28); font-size: .65rem; }

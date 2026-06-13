@@ -1,0 +1,33 @@
+.about-section { background:var(--bg);padding:5.5rem 0; }
+.about-inner { display:grid;grid-template-columns:340px 1fr;gap:4rem;align-items:start; }
+.about-profile-card { background:var(--bg2);border:1px solid var(--border);border-radius:var(--r-lg);padding:2rem;display:flex;flex-direction:column;align-items:center;gap:1.1rem;position:relative;overflow:hidden; }
+.about-card-glow { position:absolute;bottom:-60px;left:50%;transform:translateX(-50%);width:200px;height:200px;border-radius:50%;background:radial-gradient(circle,rgba(181,242,61,.18),transparent 70%);pointer-events:none; }
+.about-img-wrap { position:relative;width:130px;height:130px; }
+.about-img { width:130px;height:130px;object-fit:cover;object-position:top;border-radius:50%;border:3px solid rgba(181,242,61,.4);filter:drop-shadow(0 0 20px rgba(181,242,61,.25)); }
+.about-img-ring { position:absolute;inset:-8px;border-radius:50%;border:1px dashed rgba(181,242,61,.25);animation:spin 20s linear infinite; }
+.about-card-name  { font-family:var(--font-display);font-size:1.1rem;font-weight:800;text-align:center; }
+.about-card-title { font-size:.82rem;font-weight:500;text-align:center; }
+.about-info-list  { display:flex;flex-direction:column;gap:.6rem;width:100%;border-top:1px solid var(--border);padding-top:1rem; }
+.about-info-row   { display:flex;align-items:center;gap:9px;font-size:.82rem;color:var(--gray); }
+.ai-icon          { color:var(--green);font-size:.8rem;flex-shrink:0; }
+.about-stats-grid { display:grid;grid-template-columns:1fr 1fr;gap:.85rem;width:100%;border-top:1px solid var(--border);padding-top:1rem; }
+.about-stat { background:var(--bg3);border:1px solid var(--border);border-radius:var(--r-md);padding:.8rem;display:flex;flex-direction:column;align-items:center;gap:3px;transition:border-color .2s;cursor:default; }
+.about-stat:hover { border-color:rgba(181,242,61,.3); }
+.about-stat-num   { font-family:var(--font-display);font-size:1.4rem;font-weight:800;color:var(--green);line-height:1; }
+.about-stat-label { font-size:.66rem;color:var(--gray);text-align:center; }
+.about-cv-btn     { width:100%;justify-content:center; }
+.about-bio { display:flex;flex-direction:column;gap:1rem;margin-bottom:2.5rem; }
+.about-bio p { color:var(--gray);font-size:.93rem;line-height:1.82; }
+.edu-heading { display:flex;align-items:center;gap:8px;font-family:var(--font-display);font-size:1rem;font-weight:700;margin-bottom:1.2rem;color:var(--white); }
+.edu-heading svg { color:var(--green); }
+.edu-timeline { position:relative;padding-left:1.75rem; }
+.edu-timeline::before { content:'';position:absolute;left:0;top:8px;bottom:8px;width:1px;background:var(--border); }
+.edu-item { position:relative;padding-bottom:1.6rem; }
+.edu-item:last-child { padding-bottom:0; }
+.edu-dot { position:absolute;left:-1.75rem;top:6px;width:10px;height:10px;border-radius:50%;background:var(--bg);border:2px solid var(--green);transform:translateX(-4px); }
+.edu-content { padding-left:.5rem;display:flex;flex-direction:column;gap:3px; }
+.edu-period { font-size:.72rem;font-weight:700;color:var(--green);text-transform:uppercase;letter-spacing:.07em; }
+.edu-degree { font-family:var(--font-display);font-size:.95rem;font-weight:700;color:var(--white); }
+.edu-school { font-size:.8rem;color:var(--gray); }
+.edu-note   { font-size:.74rem;color:var(--gray2);font-style:italic; }
+@media(max-width:960px) { .about-inner{grid-template-columns:1fr;} .about-profile-card{max-width:400px;} }

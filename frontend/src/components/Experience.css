@@ -1,0 +1,46 @@
+.exp-section { background:var(--bg2);border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:5.5rem 0; }
+.exp-inner   { display:grid;grid-template-columns:1fr 400px;gap:4rem;align-items:start; }
+.exp-timeline{ display:flex;flex-direction:column; }
+.exp-item    { display:flex;gap:1rem; }
+.exp-dot-col { display:flex;flex-direction:column;align-items:center;flex-shrink:0;padding-top:.45rem; }
+.exp-dot     { width:12px;height:12px;border-radius:50%;background:var(--green);border:2px solid var(--bg2);box-shadow:0 0 0 3px rgba(181,242,61,.2);flex-shrink:0; }
+.exp-line    { flex:1;width:1px;background:var(--border);min-height:24px; }
+.exp-content { flex:1;padding-bottom:1.6rem; }
+.exp-item:last-child .exp-content { padding-bottom:0; }
+.exp-header  { width:100%;background:var(--bg3);border:1px solid var(--border);border-radius:var(--r-md);padding:1rem 1.2rem;cursor:pointer;text-align:left;display:flex;justify-content:space-between;align-items:center;gap:1rem;transition:border-color .2s; }
+.exp-header:hover { border-color:rgba(181,242,61,.25); }
+.exp-item.expanded .exp-header { border-color:rgba(181,242,61,.35);background:var(--bg4);border-bottom-left-radius:0;border-bottom-right-radius:0; }
+.exp-header-left { display:flex;flex-direction:column;gap:.28rem; }
+.exp-period  { font-size:.72rem;font-weight:700;color:var(--green);text-transform:uppercase;letter-spacing:.06em;display:flex;align-items:center;gap:5px; }
+.exp-role    { font-family:var(--font-display);font-size:.97rem;font-weight:700;color:var(--white); }
+.exp-company { font-size:.8rem;color:var(--gray); }
+.exp-header-right { display:flex;align-items:center;gap:.75rem;flex-shrink:0; }
+.exp-type    { font-size:.65rem;font-weight:700;padding:.15rem .55rem;border-radius:4px;text-transform:uppercase;letter-spacing:.04em; }
+.exp-internship,.exp-society { background:rgba(181,242,61,.1);color:var(--green); }
+.exp-leadership { background:rgba(97,218,251,.1);color:var(--blue); }
+.exp-chevron { color:var(--gray2);font-size:.78rem;transition:transform .3s;flex-shrink:0; }
+.exp-chevron.rotated { transform:rotate(180deg); }
+.exp-body    { overflow:hidden; }
+.exp-body-inner { padding:1rem 1.2rem;background:var(--bg4);border:1px solid rgba(181,242,61,.18);border-top:none;border-bottom-left-radius:var(--r-md);border-bottom-right-radius:var(--r-md); }
+.exp-desc    { color:var(--gray);font-size:.875rem;line-height:1.75;margin-bottom:.85rem; }
+.exp-tags    { display:flex;flex-wrap:wrap;gap:.4rem; }
+/* Visual */
+.exp-visual { position:sticky;top:calc(var(--nav-h)+2rem); }
+.exp-visual-card { background:var(--bg3);border:1px solid var(--border);border-radius:var(--r-lg);padding:2rem;position:relative;overflow:hidden; }
+.exp-visual-glow { position:absolute;top:-60px;right:-60px;width:220px;height:220px;border-radius:50%;background:radial-gradient(circle,rgba(181,242,61,.12),transparent 70%);pointer-events:none; }
+.exp-illustration { position:relative;width:180px;height:180px;margin:0 auto 1.5rem; }
+.exp-ring { position:absolute;border-radius:50%;border:1px dashed;top:50%;left:50%;transform:translate(-50%,-50%); }
+.exp-ring-lg { width:170px;height:170px;border-color:rgba(181,242,61,.15); }
+.exp-ring-md { width:120px;height:120px;border-color:rgba(181,242,61,.1); }
+.exp-center  { position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:4px; }
+.exp-icon    { font-size:1.8rem;color:var(--green);margin-bottom:4px; }
+.exp-yr      { font-family:var(--font-display);font-size:1.2rem;font-weight:800;color:var(--white); }
+.exp-yr-label{ font-size:.7rem;color:var(--gray); }
+.exp-vstats  { display:flex;justify-content:center;gap:1.5rem;padding:1.2rem 0;border-top:1px solid var(--border);border-bottom:1px solid var(--border);margin-bottom:1.5rem; }
+.exp-vstat   { text-align:center; }
+.exp-vnum    { display:block;font-family:var(--font-display);font-size:1.3rem;font-weight:800;color:var(--green); }
+.exp-vlab    { font-size:.7rem;color:var(--gray); }
+.exp-img-placeholder { background:var(--bg4);border:1px dashed var(--border);border-radius:var(--r-md);padding:1.5rem;text-align:center;display:flex;flex-direction:column;align-items:center;gap:.6rem; }
+.ph-icon { font-size:1.5rem;color:var(--gray2); }
+.exp-img-placeholder p { font-size:.76rem;color:var(--gray2);line-height:1.5; }
+@media(max-width:900px) { .exp-inner{grid-template-columns:1fr;} .exp-visual{display:none;} }
